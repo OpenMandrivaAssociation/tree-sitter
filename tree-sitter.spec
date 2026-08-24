@@ -5,6 +5,9 @@
 %define sdevname %mklibname tree-sitter -d -s
 %define cliname tree-sitter_cli
 
+# CLI is rust/cargo; bootstrap with --without rust (tree-sitter:-rust).
+%bcond_without rust
+
 Name: tree-sitter
 Version:	0.25.8
 Release:	1
@@ -86,8 +89,10 @@ Group: Development/Other
 Requires: nodejs
 Requires: clang
 BuildRequires:	make
+%if %{with rust}
 BuildRequires: rust
 BuildRequires: cargo
+%endif
 %description -n %{cliname}
 The Tree-sitter CLI allows you to develop, test, and use Tree-sitter grammars
 from the command line
@@ -97,13 +102,17 @@ from the command line
 
 %build
 %make_build PREFIX=%{_prefix} LIBDIR=%{_libdir} CC="%{__cc}" CFLAGS="%{optflags}"
+%if %{with rust}
 cd "%{builddir}/%{buildsubdir}/cli"
 cargo build --release --frozen
+%endif
 
 %install
 %make_install PREFIX=%{_prefix} LIBDIR=%{_libdir} CC="%{__cc}" CFLAGS="%{optflags}"
+%if %{with rust}
 cd "%{builddir}/%{buildsubdir}/cli"
 cargo install --path . --root %{buildroot}/%{_prefix} --frozen --no-track
+%endif
 
 %files -n %{libname}
 %{_libdir}/*.so.%{major}*
@@ -116,5 +125,7 @@ cargo install --path . --root %{buildroot}/%{_prefix} --frozen --no-track
 %files -n %{sdevname}
 %{_libdir}/*.a
 
+%if %{with rust}
 %files -n %{cliname}
 %{_bindir}/%{name}
+%endif
