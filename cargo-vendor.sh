@@ -50,17 +50,17 @@ DownloadSource ${PACKAGE_SRC}
 
 echo "Extracting source from ${PACKAGE_SRC/*\//}"
 tar -xf ${PACKAGE_SRC/*\//}
-cd ./${PACKAGE_NAME}-${VERSION}/cli
+cd ./${PACKAGE_NAME}-${VERSION}/crates/cli
 
 printf "Creating vendor archive: $PACKAGE_NAME-$VERSION-vendor.tar.xz \n"
 # vendor the crate and its dependency crate
 mkdir .cargo
 cargo vendor  > .cargo/config.toml
-cd ..
+cd ../..
 # archive the vendor dir into the spec file root
-tar -cJf ../$PACKAGE_NAME-$VERSION-vendor.tar.xz ./cli/vendor ./cli/.cargo/config.toml
+tar -cJf ../$PACKAGE_NAME-$VERSION-vendor.tar.xz ./crates/cli/vendor ./crates/cli/.cargo/config.toml
 printf "Completed creating archive: $PACKAGE_NAME-$VERSION-vendor.tar.xz \n"
 # remove the vendor folder and contents generated during vendoring
 # if you need to see what is vendored look inside the archive.
-rm -rf ./cli/vendor
-rm -rf ./cli/.cargo
+rm -rf ./crates/cli/vendor
+rm -rf ./crates/cli/.cargo
