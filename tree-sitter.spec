@@ -9,12 +9,12 @@
 %bcond_without rust
 
 Name: tree-sitter
-Version:	0.25.8
+Version:	0.27.2
 Release:	1
 Source0: https://github.com/tree-sitter/tree-sitter/archive/v%{version}/%{name}-%{version}.tar.gz
 # Source1 is the vendored files for tree-sitter cli. It is generated using cargo-vendor.sh which is
 # included in this repository.
-Source1: %{name}-%{version}-vendor.tar.xz 
+Source1: %{name}-%{version}-vendor.tar.xz
 Summary: Parser generator tool and incremental parsing library
 URL: https://tree-sitter.github.io/
 License: MIT
@@ -103,14 +103,14 @@ from the command line
 %build
 %make_build PREFIX=%{_prefix} LIBDIR=%{_libdir} CC="%{__cc}" CFLAGS="%{optflags}"
 %if %{with rust}
-cd "%{builddir}/%{buildsubdir}/cli"
+cd "%{builddir}/%{buildsubdir}/crates/cli"
 cargo build --release --frozen
 %endif
 
 %install
 %make_install PREFIX=%{_prefix} LIBDIR=%{_libdir} CC="%{__cc}" CFLAGS="%{optflags}"
 %if %{with rust}
-cd "%{builddir}/%{buildsubdir}/cli"
+cd "%{builddir}/%{buildsubdir}/crates/cli"
 cargo install --path . --root %{buildroot}/%{_prefix} --frozen --no-track
 %endif
 
